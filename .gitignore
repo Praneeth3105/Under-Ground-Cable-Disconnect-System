@@ -1,0 +1,10 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+data/*.sqlite3*
+data/*.csv
+models/*.joblib
+models/*.json
+*.tmp

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CableGuard | Cable monitoring</title>
+<link rel="stylesheet" href="/style.css">
+<script defer src="/dashboard.js"></script>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="logo">CG</span><div><strong>CableGuard</strong><small> Underground cable monitoring</small></div></div><div class="head-actions"><span id="connection" class="badge muted">Connecting</span><a class="button" href="/api/export">Export readings ↓</a></div></header>
+<main>
+<section class="heading"><div><p class="eyebrow">5V DC PROTOTYPE</p><h1>Network overview</h1><p>Two-point voltage monitoring and fault classification.</p></div><div class="clock" id="timestamp">Waiting for samples</div></section>
+<section class="hero panel">
+<div class="section-title"><h2>Cable status</h2><span id="rule" class="badge muted">Waiting</span></div>
+<div class="circuit" aria-label="Cable sending end and receiving end">
+<div class="endpoint" id="send-node"><div class="node-title">Sending end <span>GPIO34</span></div><div class="voltage" id="send">—</div><div class="node-status" id="send-status">Awaiting voltage</div><small>Sensor 1 · adapter output</small></div>
+<div id="link" class="link"><span class="link-line"></span><span class="link-indicator" id="link-symbol">·</span><span class="link-line"></span><span class="link-label" id="link-label">Waiting for data</span></div>
+<div class="endpoint" id="receive-node"><div class="node-title">Receiving end <span>GPIO35</span></div><div class="voltage" id="receive">—</div><div class="node-status" id="receive-status">Awaiting voltage</div><small>Sensor 2 · cable end</small></div>
+</div>
+<div class="affected"><span>Affected wire / end</span><strong id="affected">Waiting</strong></div>
+<div id="diagnosis" class="diagnosis" role="status">The ESP32 has not provided a fresh sample yet.</div>
+<div class="metrics"><div><span>Voltage loss</span><strong id="loss">—</strong></div><div><span>Voltage drop</span><strong id="drop">—</strong></div><div><span>Buzzer command</span><strong id="buzzer">—</strong></div><div><span>Recorded samples</span><strong id="total">0</strong></div></div>
+</section>
+<div class="dual">
+<section class="panel chart-panel"><div class="section-title"><div><h2>Live voltage trends</h2><p>Last 90 recorded samples</p></div><div class="legend"><span><i class="blue"></i>Sending</span><span><i class="teal"></i>Receiving</span></div></div><canvas id="trend" height="260" aria-label="Voltage history chart"></canvas></section>
+<section class="panel prediction"><div class="section-title"><h2>ML classification</h2><span class="badge muted" id="model-state">Not trained</span></div><p>Random Forest · current condition</p><div class="pred-output" id="prediction">—</div><div id="prediction-reason" class="subtle">Collect real labeled data first.</div><div class="confidence"><span>Model vote share</span><strong id="confidence">—</strong></div><hr><div class="report-grid"><div><span>Test accuracy</span><strong id="accuracy">—</strong></div><div><span>Held-out sessions</span><strong id="test-sessions">—</strong></div><div><span>Train samples</span><strong id="train-rows">—</strong></div><div><span>Test samples</span><strong id="test-rows">—</strong></div></div><p class="hint">Bench-session results only; not future cable-failure probability. Hardware rule controls the buzzer and alerts.</p></section>
+</div>
+<div class="dual bottom">
+<section class="panel"><div class="section-title"><h2>Collect verified training data</h2><span class="badge muted" id="record-status">Idle</span></div><p>Set the physical hardware condition, then record a separate session. Stop recording before changing the wiring or power.</p><label for="label">Physical condition</label><select id="label"><option value="NORMAL">Normal — cable connected</option><option value="CABLE BREAKDOWN">Cable breakdown — positive cable disconnected</option><option value="SUPPLY FAILURE">Supply failure — adapter off, USB on</option></select><div class="actions"><button id="start" class="primary">Start recording</button><button id="stop">Stop session</button></div><div class="notice" id="session-info">No active recording.</div><h3>Training dataset</h3><div id="progress"></div><button id="train" class="primary wide">Train Random Forest</button><p id="training-result" class="hint" role="status">Minimum: 4 separate sessions per class, 15 samples each.</p></section>
+<section class="panel"><div class="section-title"><h2>Telegram notifications</h2><span id="telegram-state" class="badge muted">Not configured</span></div><p id="telegram-info">Enter credentials in .env and restart the Python app.</p><div class="queue"><span>Pending deliveries</span><strong id="pending">0</strong></div><h3>Recent alerts</h3><div id="events" class="event-list"><p>No alerts yet.</p></div></section>
+</div>
+<footer>Educational low-voltage demonstration · No GPS or fault-distance estimation · Live data from your ESP32</footer>
+</main>
+</body></html>
